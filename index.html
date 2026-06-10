@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Whisperer : Decoding the Silent Language of Plants</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g1:#0d1f0d; --g2:#1a3320; --g3:#2d5a3d; --g4:#4a8c62;
+  --g5:#6ab584; --g6:#a8d8b4; --g7:#d4f0dc;
+  --cream:#f8f4ed; --warm:#ede5d0; --amber:#c8973a;
+  --red:#b84040; --text:#1a1a1a; --muted:#6b7a6b;
+  --white:#ffffff; --shadow:rgba(13,31,13,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ── NAVBAR ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:2000;
+  background:rgba(13,31,13,0.95);backdrop-filter:blur(16px);
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;border-bottom:1px solid rgba(106,181,132,0.18);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.nav-logo-main{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--g6);letter-spacing:0.02em;line-height:1.1;}
+.nav-logo-sub{font-size:0.62rem;color:rgba(168,216,180,0.5);letter-spacing:0.08em;font-weight:400;display:block;font-family:'Outfit',sans-serif;}
+.nl{font-size:1.7rem;animation:sway 4s ease-in-out infinite;display:inline-block;}
+@keyframes sway{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(8deg);}}
+.nav-menu{display:flex;align-items:center;gap:0.1rem;}
+.nav-menu a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.86rem;font-weight:500;padding:0.42rem 0.85rem;border-radius:6px;transition:all .2s;cursor:pointer;}
+.nav-menu a:hover{color:var(--g6);background:rgba(106,181,132,0.1);}
+.nav-menu a.act{color:var(--g6);}
+.nav-right{display:flex;align-items:center;gap:.8rem;}
+.nav-uname{color:rgba(255,255,255,0.5);font-size:.8rem;display:none;}
+.nbtn{background:var(--g3);color:white;border:none;padding:.42rem 1.2rem;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.82rem;cursor:pointer;transition:all .25s;}
+.nbtn:hover{background:var(--g4);}
+.nbtn.out{background:rgba(184,64,64,.15);color:#e08080;border:1px solid rgba(184,64,64,.3);display:none;}
+.nbtn.out:hover{background:rgba(184,64,64,.28);}
+
+/* ── BACKGROUNDS ── */
+.bg-home{background:radial-gradient(ellipse at 80% 20%,rgba(74,140,98,.25) 0%,transparent 50%),radial-gradient(ellipse at 10% 80%,rgba(45,90,61,.3) 0%,transparent 45%),linear-gradient(160deg,#071407 0%,#0f2410 30%,#162e1a 60%,#0a1a0a 100%);}
+.bg-about{background:radial-gradient(ellipse at 20% 30%,rgba(106,181,132,.12) 0%,transparent 55%),linear-gradient(145deg,#f0ede4 0%,#e8f0e8 40%,#ddeedd 100%);}
+.bg-features{background:radial-gradient(ellipse at 90% 10%,rgba(74,140,98,.15) 0%,transparent 40%),linear-gradient(170deg,#0a1a0a 0%,#112211 50%,#0d1f0d 100%);}
+.bg-detect{background:radial-gradient(ellipse at 50% 0%,rgba(106,181,132,.18) 0%,transparent 60%),linear-gradient(160deg,#e8f4ec 0%,#d4eedd 50%,#c8e8d0 100%);}
+.bg-diseases{background:radial-gradient(ellipse at 15% 50%,rgba(168,216,180,.2) 0%,transparent 50%),linear-gradient(155deg,#f5f0e6 0%,#edf5ee 50%,#e4f0e6 100%);}
+.bg-care{background:radial-gradient(ellipse at 80% 30%,rgba(45,90,61,.15) 0%,transparent 50%),linear-gradient(160deg,#e8f5ec 0%,#d8eedd 100%);}
+.bg-auth{background:radial-gradient(ellipse at 30% 40%,rgba(74,140,98,.2) 0%,transparent 55%),linear-gradient(160deg,#071407 0%,#0f2010 40%,#132813 100%);}
+
+.fl{position:absolute;pointer-events:none;font-size:var(--sz,3rem);opacity:var(--op,.06);animation:floatL var(--dur,8s) ease-in-out infinite;animation-delay:var(--del,0s);}
+@keyframes floatL{0%,100%{transform:translateY(0) rotate(var(--r1,0deg));}50%{transform:translateY(-18px) rotate(var(--r2,10deg));}}
+
+/* ── HOME ── */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;padding:8rem 6% 5rem;}
+.hero-inner{position:relative;z-index:1;max-width:720px;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(106,181,132,.15);border:1px solid rgba(106,181,132,.3);color:var(--g6);padding:6px 16px;border-radius:50px;font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2rem;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5.5vw,5.2rem);line-height:1.02;color:white;font-weight:700;margin-bottom:.6rem;}
+.hero h1 em{color:var(--g5);font-style:italic;}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2vw,1.4rem);color:rgba(168,216,180,.65);font-style:italic;margin-bottom:1.5rem;letter-spacing:.03em;}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,.52);line-height:1.85;max-width:510px;margin-bottom:2.8rem;font-weight:300;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-p{background:linear-gradient(135deg,var(--g4),var(--g5));color:var(--g1);padding:.9rem 2.2rem;border:none;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.98rem;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(74,140,98,.4);}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(74,140,98,.55);}
+.btn-o{background:transparent;color:rgba(255,255,255,.75);padding:.9rem 2.2rem;border:1px solid rgba(255,255,255,.25);border-radius:50px;font-family:'Outfit',sans-serif;font-weight:500;font-size:.98rem;cursor:pointer;transition:all .3s;}
+.btn-o:hover{border-color:var(--g5);color:var(--g5);}
+.hero-wm{position:absolute;right:-3rem;bottom:-2rem;font-family:'Cormorant Garamond',serif;font-size:22vw;font-weight:700;color:rgba(255,255,255,.025);user-select:none;line-height:1;white-space:nowrap;}
+
+.cat-strip{background:var(--g1);padding:3rem 6%;border-bottom:1px solid rgba(255,255,255,.05);}
+.cat-strip-inner{max-width:1000px;margin:0 auto;}
+.cat-label{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--g5);text-align:center;margin-bottom:2rem;}
+.cat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.cat-card{background:rgba(255,255,255,.05);border:1px solid rgba(106,181,132,.15);border-radius:20px;padding:2rem;text-align:center;transition:all .3s;cursor:pointer;}
+.cat-card:hover{background:rgba(255,255,255,.09);border-color:rgba(106,181,132,.35);transform:translateY(-4px);}
+.cat-emoji{font-size:3.5rem;display:block;margin-bottom:1rem;}
+.cat-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--g6);font-weight:700;margin-bottom:.3rem;}
+.cat-card .cat-type{font-size:.75rem;color:rgba(168,216,180,.45);font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.8rem;}
+.cat-card p{font-size:.83rem;color:rgba(255,255,255,.38);line-height:1.6;}
+
+.stats-strip{background:var(--warm);display:flex;justify-content:center;flex-wrap:wrap;border-top:1px solid rgba(0,0,0,.07);border-bottom:1px solid rgba(0,0,0,.07);}
+.stat-item{padding:2rem 3rem;text-align:center;border-right:1px solid rgba(0,0,0,.07);}
+.stat-item:last-child{border-right:none;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--g3);display:block;}
+.stat-l{font-size:.78rem;color:var(--muted);font-weight:500;margin-top:2px;letter-spacing:.04em;}
+
+.home-sec{padding:5.5rem 6%;max-width:1200px;margin:0 auto;}
+.sec-ey{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--g4);margin-bottom:.7rem;}
+.sec-t{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--g1);margin-bottom:.7rem;line-height:1.1;}
+.sec-s{font-size:.97rem;color:var(--muted);max-width:480px;line-height:1.75;margin-bottom:3rem;}
+.hf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem;}
+.hf{background:white;border-radius:18px;padding:1.8rem;border:1px solid rgba(0,0,0,.06);transition:all .3s;position:relative;overflow:hidden;}
+.hf::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g3),var(--g5));transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.hf:hover{transform:translateY(-5px);box-shadow:0 16px 50px var(--shadow);}
+.hf:hover::after{transform:scaleX(1);}
+.hf-ico{width:48px;height:48px;border-radius:12px;background:rgba(74,140,98,.1);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem;}
+.hf h3{font-size:.97rem;font-weight:600;color:var(--g1);margin-bottom:.45rem;}
+.hf p{font-size:.85rem;color:var(--muted);line-height:1.7;}
+
+.how-sec{background:var(--g1);padding:5.5rem 6%;}
+.how-inner{max-width:1200px;margin:0 auto;}
+.how-sec .sec-t{color:var(--g6);}
+.how-sec .sec-ey{color:var(--g5);}
+.how-sec .sec-s{color:rgba(255,255,255,.38);}
+.wf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem;margin-top:3rem;}
+.wf{text-align:center;position:relative;}
+.wf::after{content:'→';position:absolute;right:-1rem;top:1.4rem;color:rgba(106,181,132,.22);font-size:1.1rem;}
+.wf:last-child::after{display:none;}
+.wf-n{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--g3),var(--g5));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:white;margin:0 auto 1rem;box-shadow:0 4px 20px rgba(74,140,98,.35);}
+.wf h4{font-size:.8rem;font-weight:600;color:var(--g6);margin-bottom:.3rem;}
+.wf p{font-size:.73rem;color:rgba(255,255,255,.35);line-height:1.5;}
+.home-footer{background:var(--g1);color:rgba(255,255,255,.38);text-align:center;padding:2.2rem;font-size:.81rem;border-top:1px solid rgba(255,255,255,.05);}
+.home-footer strong{color:var(--g5);}
+
+/* ── ABOUT ── */
+.about-page{padding-top:68px;min-height:100vh;}
+.about-hero{padding:5rem 6% 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1200px;margin:0 auto;}
+.a-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(74,140,98,.12);border:1px solid rgba(74,140,98,.25);color:var(--g3);padding:5px 14px;border-radius:50px;font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+.about-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,4vw,3.6rem);font-weight:700;color:var(--g1);line-height:1.1;margin-bottom:1.2rem;}
+.about-hero h1 em{color:var(--g3);font-style:italic;}
+.about-hero p{font-size:.97rem;color:var(--muted);line-height:1.85;margin-bottom:1.1rem;}
+.about-vis{background:linear-gradient(135deg,var(--g2),var(--g3));border-radius:24px;padding:2.5rem;color:white;position:relative;overflow:hidden;}
+.about-vis::before{content:'🌿';position:absolute;right:-20px;bottom:-20px;font-size:10rem;opacity:.07;}
+.about-vis h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--g6);margin-bottom:1.2rem;}
+.about-vis ul{list-style:none;}
+.about-vis ul li{padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.88rem;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:10px;}
+.about-vis ul li::before{content:'✓';color:var(--g5);font-weight:700;flex-shrink:0;}
+
+.scope-sec{background:var(--warm);padding:5rem 6%;}
+.scope-inner{max-width:1000px;margin:0 auto;}
+.scope-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+.scope-card{background:white;border-radius:18px;padding:2rem;text-align:center;border:1px solid rgba(0,0,0,.06);transition:all .3s;}
+.scope-card:hover{box-shadow:0 10px 35px var(--shadow);transform:translateY(-3px);}
+.scope-ico{font-size:3rem;display:block;margin-bottom:1rem;}
+.scope-card h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--g1);margin-bottom:.4rem;}
+.scope-card .scope-type{font-size:.72rem;color:var(--g4);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem;display:block;}
+.scope-card p{font-size:.85rem;color:var(--muted);line-height:1.65;}
+
+.about-steps{background:white;padding:5rem 6%;}
+.about-steps-inner{max-width:950px;margin:0 auto;}
+.steps-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem;}
+.s-row{background:var(--cream);border-radius:14px;padding:1.4rem 1.8rem;display:flex;align-items:center;gap:1.5rem;border:1px solid rgba(0,0,0,.06);transition:all .25s;}
+.s-row:hover{box-shadow:0 6px 25px var(--shadow);transform:translateX(4px);}
+.s-dot{width:42px;height:42px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--g3),var(--g5));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:white;}
+.s-row h4{font-size:.93rem;font-weight:600;color:var(--g1);margin-bottom:2px;}
+.s-row p{font-size:.83rem;color:var(--muted);line-height:1.5;}
+
+/* ── FEATURES ── */
+.features-page{padding-top:68px;min-height:100vh;}
+.feat-header{padding:5rem 6% 3rem;text-align:center;}
+.feat-header .sec-t{color:var(--g6);}
+.feat-header .sec-ey{color:var(--g5);}
+.feat-header .sec-s{color:rgba(255,255,255,.42);margin:0 auto 0;}
+.feat-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;padding:3rem 6% 6rem;}
+.fc{background:rgba(255,255,255,.06);border:1px solid rgba(106,181,132,.15);border-radius:20px;padding:2.2rem;transition:all .3s;position:relative;overflow:hidden;}
+.fc:hover{background:rgba(255,255,255,.1);border-color:rgba(106,181,132,.35);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3);}
+.fc-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:rgba(106,181,132,.1);position:absolute;top:.3rem;right:1.2rem;line-height:1;}
+.fc .fi{font-size:1.8rem;margin-bottom:1rem;display:block;}
+.fc h3{font-size:1rem;font-weight:600;color:var(--g6);margin-bottom:.6rem;}
+.fc p{font-size:.85rem;color:rgba(255,255,255,.42);line-height:1.75;}
+
+/* ── DETECT ── */
+.detect-page{padding-top:68px;min-height:100vh;}
+.detect-hdr{text-align:center;padding:3.5rem 6% 2rem;}
+.detect-hdr h1{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;color:var(--g1);margin-bottom:.4rem;}
+.detect-hdr p{color:var(--muted);font-size:.97rem;}
+.cat-sel{max-width:700px;margin:0 auto 2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:0 2rem;}
+.cs-btn{background:white;border:2px solid rgba(0,0,0,.08);border-radius:14px;padding:1rem;text-align:center;cursor:pointer;transition:all .25s;}
+.cs-btn:hover{border-color:var(--g4);}
+.cs-btn.sel{border-color:var(--g4);background:rgba(74,140,98,.07);}
+.cs-btn .cs-ico{font-size:2rem;display:block;margin-bottom:.4rem;}
+.cs-btn h4{font-size:.88rem;font-weight:600;color:var(--g1);margin-bottom:1px;}
+.cs-btn span{font-size:.72rem;color:var(--muted);}
+
+.detect-wrap{max-width:900px;margin:0 auto;padding:0 2rem 5rem;}
+.uz{border:2px dashed rgba(74,140,98,.4);border-radius:22px;background:white;padding:3.5rem 2rem;text-align:center;cursor:pointer;transition:all .3s;position:relative;}
+.uz:hover,.uz.drag{border-color:var(--g4);background:rgba(74,140,98,.03);}
+.uz.drag{transform:scale(1.01);}
+.uz-ico{font-size:3.8rem;display:block;margin-bottom:1rem;}
+.uz h3{font-size:1.1rem;font-weight:600;color:var(--g1);margin-bottom:.4rem;}
+.uz p{color:var(--muted);font-size:.86rem;margin-bottom:1.4rem;}
+input[type=file]{display:none;}
+.prev-img{max-width:250px;max-height:250px;border-radius:14px;display:none;margin:1rem auto;box-shadow:0 6px 24px rgba(0,0,0,.12);}
+.btn-browse{background:var(--g3);color:white;border:none;padding:.65rem 1.6rem;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.86rem;cursor:pointer;pointer-events:none;}
+.btn-analyze{display:block;margin:1.8rem auto;background:linear-gradient(135deg,var(--g3),var(--g5));color:white;border:none;padding:.95rem 3.5rem;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all .3s;box-shadow:0 8px 28px rgba(74,140,98,.3);}
+.btn-analyze:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 14px 38px rgba(74,140,98,.45);}
+.btn-analyze:disabled{opacity:.42;cursor:not-allowed;}
+.spin{width:42px;height:42px;border:3px solid rgba(74,140,98,.2);border-top-color:var(--g4);border-radius:50%;animation:sp .75s linear infinite;margin:1.8rem auto;display:none;}
+@keyframes sp{to{transform:rotate(360deg);}}
+
+/* RESULTS */
+.results{background:white;border-radius:24px;padding:2.5rem;margin-top:1.5rem;box-shadow:0 6px 40px var(--shadow);display:none;}
+.results.show{display:block;animation:ru .5s ease;}
+@keyframes ru{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.res-top{display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap;padding-bottom:2rem;border-bottom:1px solid rgba(0,0,0,.07);margin-bottom:2rem;}
+.res-info{flex:1;min-width:220px;}
+.r-lbl{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;}
+.r-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--g1);margin-bottom:.3rem;line-height:1.2;}
+.r-cat{font-size:.85rem;color:var(--g4);font-weight:600;margin-bottom:.9rem;}
+.badges{display:flex;gap:.5rem;flex-wrap:wrap;}
+.bdg{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:50px;font-size:.75rem;font-weight:600;}
+.bw{background:rgba(200,151,58,.12);color:#9a6e1a;border:1px solid rgba(200,151,58,.3);}
+.bd{background:rgba(184,64,64,.1);color:var(--red);border:1px solid rgba(184,64,64,.2);}
+.bg{background:rgba(74,140,98,.1);color:var(--g3);border:1px solid rgba(74,140,98,.25);}
+.bi{background:rgba(74,140,98,.08);color:var(--g4);border:1px solid rgba(74,140,98,.2);}
+.conf-wrap{min-width:118px;text-align:center;}
+.conf-ring{width:108px;height:108px;margin:0 auto;position:relative;display:flex;align-items:center;justify-content:center;}
+.conf-ring svg{position:absolute;top:0;left:0;transform:rotate(-90deg);}
+.conf-pct{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:700;color:var(--g1);z-index:1;position:relative;}
+.conf-lbl{font-size:.68rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:5px;}
+.prob-title{font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.9rem;}
+.pbar{margin-bottom:.8rem;}
+.pbar-row{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:4px;font-weight:500;}
+.pbar-track{height:9px;background:rgba(0,0,0,.06);border-radius:50px;overflow:hidden;}
+.pbar-fill{height:100%;border-radius:50px;transition:width 1.1s cubic-bezier(.4,0,.2,1);}
+.pf1{background:linear-gradient(90deg,var(--g3),var(--g5));}
+.pf2{background:linear-gradient(90deg,var(--amber),#e8c56a);}
+.pf3{background:linear-gradient(90deg,#9ca3af,#d1d5db);}
+.sym-prev{background:rgba(74,140,98,.05);border-radius:14px;padding:1.4rem;margin-bottom:1.5rem;border:1px solid rgba(74,140,98,.12);}
+.sym-prev h4{font-size:.76rem;font-weight:700;color:var(--g3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.7rem;}
+.sym-prev ul{list-style:none;}
+.sym-prev ul li{font-size:.87rem;color:var(--text);padding:5px 0;border-bottom:1px solid rgba(0,0,0,.05);display:flex;align-items:baseline;gap:8px;}
+.sym-prev ul li::before{content:'→';color:var(--g4);font-size:.72rem;flex-shrink:0;}
+.learn-row{display:flex;align-items:center;gap:1rem;background:rgba(74,140,98,.07);border-radius:12px;padding:1rem 1.4rem;cursor:pointer;margin-bottom:1rem;border:1px solid rgba(74,140,98,.12);transition:all .2s;}
+.learn-row:hover{background:rgba(74,140,98,.12);}
+.tog{width:44px;height:24px;background:#ccc;border-radius:50px;position:relative;transition:background .3s;flex-shrink:0;}
+.tog.on{background:var(--g4);}
+.tog::after{content:'';position:absolute;width:18px;height:18px;background:white;border-radius:50%;top:3px;left:3px;transition:left .3s;box-shadow:0 1px 4px rgba(0,0,0,.2);}
+.tog.on::after{left:23px;}
+.learn-row h4{font-size:.88rem;font-weight:600;color:var(--g1);}
+.learn-row p{font-size:.76rem;color:var(--muted);}
+.learn-box{background:rgba(13,31,13,.04);border-radius:12px;padding:1.4rem;display:none;border-left:3px solid var(--g4);font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--g2);line-height:1.95;margin-bottom:1rem;}
+.learn-box.show{display:block;animation:ru .3s ease;}
+.res-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem;}
+.btn-care{background:var(--g1);color:var(--g6);border:none;padding:.82rem 1.8rem;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;}
+.btn-care:hover{background:var(--g2);transform:translateY(-2px);}
+.btn-rst{background:white;color:var(--g3);border:2px solid rgba(74,140,98,.3);padding:.82rem 1.8rem;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .3s;}
+.btn-rst:hover{border-color:var(--g4);color:var(--g4);}
+
+/* ── DISEASES ── */
+.diseases-page{padding-top:68px;min-height:100vh;}
+.dis-hdr{padding:4rem 6% 3rem;text-align:center;}
+.dis-hdr h1{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--g1);margin-bottom:.4rem;}
+.dis-hdr p{color:var(--muted);}
+.cat-filter{display:flex;justify-content:center;gap:1rem;margin-top:1.8rem;flex-wrap:wrap;}
+.cf-btn{background:white;border:2px solid rgba(0,0,0,.1);border-radius:50px;padding:.5rem 1.4rem;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .25s;color:var(--muted);}
+.cf-btn:hover,.cf-btn.act{border-color:var(--g4);color:var(--g3);background:rgba(74,140,98,.07);}
+.dis-grid{max-width:1100px;margin:2rem auto 5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.4rem;padding:0 6%;}
+.dc{background:white;border-radius:18px;overflow:hidden;transition:all .3s;border:1px solid rgba(0,0,0,.07);cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+.dc:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,.12);}
+.dc-top{padding:1.4rem;display:flex;align-items:center;gap:1rem;}
+.dc-top.plant-bg{background:linear-gradient(135deg,#1a3320,#2d5a3d);}
+.dc-top.flower-bg{background:linear-gradient(135deg,#3d1a2d,#7a3d5a);}
+.dc-top.fruit-bg{background:linear-gradient(135deg,#3d1a0d,#7a3d1a);}
+.dc-ico{font-size:2.3rem;}
+.dc-top h3{color:rgba(255,255,255,.9);font-size:.93rem;font-weight:600;}
+.dc-type{color:rgba(255,255,255,.42);font-size:.74rem;margin-top:2px;}
+.dc-body{padding:1.3rem;}
+.dc-body p{font-size:.84rem;color:var(--muted);line-height:1.68;margin-bottom:.7rem;}
+.tag{display:inline-block;padding:2px 10px;border-radius:50px;font-size:.7rem;font-weight:600;margin:2px;background:rgba(74,140,98,.1);color:var(--g3);}
+.sev{font-size:.68rem;padding:3px 9px;border-radius:50px;font-weight:700;display:inline-block;}
+.sc{background:rgba(184,64,64,.1);color:var(--red);}
+.sh{background:rgba(200,151,58,.1);color:#9a6e1a;}
+.sm{background:rgba(74,140,98,.1);color:var(--g3);}
+.sl{background:rgba(74,140,98,.07);color:var(--g4);}
+
+/* ── CARE ── */
+.care-page{padding-top:68px;min-height:100vh;}
+.care-hdr{padding:3.5rem 6% 2.5rem;text-align:center;}
+.care-hdr h1{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:var(--g1);margin-bottom:.3rem;}
+.care-hdr p{color:var(--muted);}
+.care-wrap{max-width:920px;margin:2rem auto 5rem;padding:0 2rem;}
+.care-card{background:white;border-radius:24px;overflow:hidden;box-shadow:0 6px 40px var(--shadow);}
+.care-grid{display:grid;grid-template-columns:1fr 1fr;}
+.care-sec{padding:2.2rem;border-right:1px solid rgba(0,0,0,.07);}
+.care-sec:last-child{border-right:none;}
+.care-sec h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--g1);margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+.care-sec ul{list-style:none;}
+.care-sec ul li{font-size:.86rem;color:var(--muted);padding:6px 0;border-bottom:1px solid rgba(0,0,0,.04);display:flex;align-items:baseline;gap:8px;line-height:1.6;}
+.care-sec ul li::before{content:'→';color:var(--g4);font-size:.7rem;flex-shrink:0;}
+.care-prev{background:var(--g1);padding:2.2rem;}
+.care-prev h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--g6);margin-bottom:1.1rem;display:flex;align-items:center;gap:8px;}
+.prev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1rem;}
+.pi{background:rgba(255,255,255,.06);border-radius:12px;padding:1rem;border:1px solid rgba(255,255,255,.08);}
+.pi h4{color:var(--g6);font-size:.82rem;margin-bottom:4px;font-weight:600;}
+.pi p{color:rgba(255,255,255,.4);font-size:.77rem;line-height:1.5;}
+.care-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
+.btn-back{background:var(--g3);color:white;border:none;padding:.82rem 1.8rem;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .3s;}
+.btn-back:hover{background:var(--g4);transform:translateY(-2px);}
+
+/* ── AUTH ── */
+.auth-page{padding-top:68px;min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.auth-card{background:var(--warm);border-radius:24px;padding:3rem;width:100%;max-width:415px;box-shadow:0 24px 70px rgba(0,0,0,.45);position:relative;overflow:hidden;margin:2rem;}
+.auth-card::before{content:'🌿';position:absolute;top:-30px;right:-25px;font-size:9rem;opacity:.06;}
+.auth-hd{text-align:center;margin-bottom:2rem;}
+.auth-hd .ai{font-size:2.8rem;display:block;margin-bottom:.5rem;}
+.auth-hd h2{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:var(--g1);}
+.auth-hd p{color:var(--muted);font-size:.86rem;margin-top:4px;}
+.ferr{background:rgba(184,64,64,.1);border:1px solid rgba(184,64,64,.25);color:var(--red);padding:.72rem 1rem;border-radius:8px;font-size:.83rem;margin-bottom:1rem;display:none;}
+.fg{margin-bottom:1.15rem;}
+.fg label{display:block;font-size:.8rem;font-weight:600;color:var(--g1);margin-bottom:5px;letter-spacing:.02em;}
+.fg input{width:100%;padding:.82rem 1.1rem;border:2px solid rgba(0,0,0,.1);border-radius:10px;font-family:'Outfit',sans-serif;font-size:.93rem;background:white;color:var(--text);transition:border-color .2s;outline:none;}
+.fg input:focus{border-color:var(--g4);}
+.btn-sub{width:100%;padding:.88rem;background:linear-gradient(135deg,var(--g3),var(--g5));color:white;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.98rem;cursor:pointer;transition:all .3s;margin-top:.4rem;}
+.btn-sub:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 25px rgba(74,140,98,.4);}
+.btn-sub:disabled{opacity:.52;cursor:not-allowed;}
+.auth-sw{text-align:center;margin-top:1.4rem;font-size:.86rem;color:var(--muted);}
+.auth-sw a{color:var(--g3);font-weight:600;cursor:pointer;text-decoration:none;}
+.auth-sw a:hover{color:var(--g4);}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;padding:.95rem 1.4rem;border-radius:14px;font-size:.86rem;font-weight:500;box-shadow:0 10px 35px rgba(0,0,0,.28);display:none;z-index:9999;animation:ru .3s ease;}
+.toast.show{display:block;}
+.ts{background:var(--g1);color:var(--g6);}
+.te{background:#2a1010;color:#f08080;}
+
+@media(max-width:768px){
+  nav{padding:0 1.2rem;}
+  .nav-menu{display:none;}
+  .hero h1{font-size:2.8rem;}
+  .cat-cards,.scope-cards,.cat-sel{grid-template-columns:1fr;}
+  .about-hero{grid-template-columns:1fr;}
+  .care-grid{grid-template-columns:1fr;}
+  .care-sec{border-right:none;border-bottom:1px solid rgba(0,0,0,.06);}
+  .res-top{flex-direction:column;}
+  .stat-item{padding:1.5rem 1.8rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav>
+  <div class="nav-logo" onclick="go('home')">
+    <span class="nl">🌿</span>
+    <div>
+      <div class="nav-logo-main">Green Whisperer</div>
+      <span class="nav-logo-sub">Decoding the Silent Language of Plants</span>
+    </div>
+  </div>
+  <div class="nav-menu">
+    <a onclick="go('home')" id="nl-home">Home</a>
+    <a onclick="go('about')" id="nl-about">About</a>
+    <a onclick="go('features')" id="nl-features">Features</a>
+    <a onclick="requireAuth()" id="nl-detect">Detect Disease</a>
+    <a onclick="go('diseases')" id="nl-diseases">Diseases & Care</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-uname" id="nav-un"></span>
+    <button class="nbtn" id="btn-login" onclick="go('login')">Login</button>
+    <button class="nbtn out" id="btn-out" onclick="doLogout()">Logout</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero bg-home" style="position:relative;overflow:hidden;">
+    <div class="fl" style="--sz:4rem;--op:.05;--dur:9s;--del:0s;--r1:-5deg;--r2:12deg;top:15%;right:12%;">🍃</div>
+    <div class="fl" style="--sz:2.5rem;--op:.04;--dur:7s;--del:-3s;--r1:5deg;--r2:-8deg;bottom:28%;left:7%;">🌿</div>
+    <div class="fl" style="--sz:3rem;--op:.04;--dur:11s;--del:-5s;--r1:-10deg;--r2:5deg;top:55%;right:22%;">🍂</div>
+    <div class="hero-wm">GW</div>
+    <div class="hero-inner">
+      <div class="eyebrow">🎓 Explainable ML · Academic Project</div>
+      <h1>Green <em>Whisperer</em></h1>
+      <div class="hero-tagline">Decoding the Silent Language of Plants</div>
+      <p class="hero-sub">An ML-powered disease detection system for <strong style="color:rgba(168,216,180,.75);">Tomato plants, Rose flowers,</strong> and <strong style="color:rgba(168,216,180,.75);">Apple fruits</strong> — that explains every step of its reasoning so you understand ML, not just the result.</p>
+      <div class="hero-btns">
+        <button class="btn-p" onclick="requireAuth()">🔬 Detect Disease</button>
+        <button class="btn-o" onclick="go('about')">Learn More →</button>
+      </div>
+    </div>
+  </div>
+  <div class="cat-strip">
+    <div class="cat-strip-inner">
+      <div class="cat-label">Our 3 Detection Categories</div>
+      <div class="cat-cards">
+        <div class="cat-card" onclick="go('diseases')"><span class="cat-emoji">🍅</span><h3>Tomato</h3><div class="cat-type">Plant Category</div><p>Detect diseases affecting tomato plant leaves including blight, mold, and viral infections.</p></div>
+        <div class="cat-card" onclick="go('diseases')"><span class="cat-emoji">🌹</span><h3>Rose</h3><div class="cat-type">Flower Category</div><p>Identify common rose diseases like black spot, powdery mildew, and rust on petals and leaves.</p></div>
+        <div class="cat-card" onclick="go('diseases')"><span class="cat-emoji">🍎</span><h3>Apple</h3><div class="cat-type">Fruit Category</div><p>Detect fruit and leaf diseases in apple trees including scab, black rot, and cedar rust.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div class="stat-item"><span class="stat-n">3</span><span class="stat-l">Plant Categories</span></div>
+    <div class="stat-item"><span class="stat-n">95%</span><span class="stat-l">CNN Accuracy</span></div>
+    <div class="stat-item"><span class="stat-n">Top‑3</span><span class="stat-l">Predictions Shown</span></div>
+    <div class="stat-item"><span class="stat-n">XAI</span><span class="stat-l">Explainable AI</span></div>
+    <div class="stat-item"><span class="stat-n">CNN</span><span class="stat-l">Deep Learning</span></div>
+  </div>
+  <div class="home-sec">
+    <div class="sec-ey">Why Green Whisperer</div>
+    <div class="sec-t">ML you can actually<br>understand</div>
+    <p class="sec-s">Most systems show a result and hide the reasoning. We show every layer — confidence, probability, severity, and how the CNN thought.</p>
+    <div class="hf-grid">
+      <div class="hf"><div class="hf-ico">🧠</div><h3>Explainable AI</h3><p>See why the model predicted what it did — every step from image to diagnosis made visible.</p></div>
+      <div class="hf"><div class="hf-ico">📊</div><h3>Probability Distribution</h3><p>Full Top-3 softmax output shown with confidence bars. Real ML output, not a single rigid label.</p></div>
+      <div class="hf"><div class="hf-ico">🎓</div><h3>Learning Mode</h3><p>Toggle a live CNN walkthrough — see how each layer processes your image step by step.</p></div>
+      <div class="hf"><div class="hf-ico">⚠️</div><h3>Severity & Stage</h3><p>Classifies disease severity and active stage so you know exactly how urgently to respond.</p></div>
+      <div class="hf"><div class="hf-ico">💨</div><h3>Spread Risk</h3><p>Risk indicator to help prevent disease spreading to nearby plants or other parts of the tree.</p></div>
+      <div class="hf"><div class="hf-ico">🌿</div><h3>Treatment Guide</h3><p>Every prediction links to a full care guide — symptoms, treatment steps, and prevention tips.</p></div>
+    </div>
+  </div>
+  <div class="how-sec">
+    <div class="how-inner">
+      <div class="sec-ey">Complete Workflow</div>
+      <div class="sec-t">From photo to diagnosis<br>in seconds</div>
+      <p class="sec-s">Every step is transparent — from image upload through CNN layers to final prediction.</p>
+      <div class="wf-grid">
+        <div class="wf"><div class="wf-n">1</div><h4>Open Website</h4><p>Land on home page</p></div>
+        <div class="wf"><div class="wf-n">2</div><h4>Click Detect</h4><p>Auth check runs</p></div>
+        <div class="wf"><div class="wf-n">3</div><h4>Login</h4><p>Session created</p></div>
+        <div class="wf"><div class="wf-n">4</div><h4>Select Category</h4><p>Tomato/Rose/Apple</p></div>
+        <div class="wf"><div class="wf-n">5</div><h4>Upload Image</h4><p>Leaf or fruit photo</p></div>
+        <div class="wf"><div class="wf-n">6</div><h4>Preprocess</h4><p>224×224 · normalize</p></div>
+        <div class="wf"><div class="wf-n">7</div><h4>CNN Predict</h4><p>Softmax output</p></div>
+        <div class="wf"><div class="wf-n">8</div><h4>Results + Care</h4><p>Full treatment guide</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="home-footer">Built with 🌱 by the Green Whisperer Team &nbsp;·&nbsp; <strong>Explainable ML for Plant Health</strong> &nbsp;·&nbsp; Tomato · Rose · Apple</div>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <div class="about-page bg-about">
+    <div class="about-hero">
+      <div>
+        <div class="a-badge">🌿 About the Project</div>
+        <h1>Not just detection.<br><em>Education.</em></h1>
+        <p>Green Whisperer is an academic ML demonstration system. It uses disease detection across three specific categories — <strong>Tomato (Plant), Rose (Flower), and Apple (Fruit)</strong> — as a real-world use case to show how CNN models actually work.</p>
+        <p>Most AI systems treat prediction as a black box. We break that open. Every confidence score, probability value, and decision step is made fully visible to the user.</p>
+        <p>Built with Flask, TensorFlow/Keras CNN, and SQLite — the complete academic stack that bridges ML theory and real-world practice.</p>
+      </div>
+      <div class="about-vis">
+        <h3>What makes it different</h3>
+        <ul>
+          <li>3 focused categories: Tomato, Rose, Apple</li>
+          <li>Shows ML reasoning, not just results</li>
+          <li>Probability distribution across all disease classes</li>
+          <li>Live Learning Mode CNN walkthrough</li>
+          <li>Severity and spread risk analysis</li>
+          <li>Full disease care educational database</li>
+          <li>Session-based authentication + prediction history</li>
+        </ul>
+      </div>
+    </div>
+    <div class="scope-sec">
+      <div class="scope-inner">
+        <div class="sec-ey">Detection Scope</div>
+        <div class="sec-t">Our 3 Categories</div>
+        <p class="sec-s">Green Whisperer focuses on one plant, one flower, and one fruit — delivering deep, accurate detection within a well-defined scope.</p>
+        <div class="scope-cards">
+          <div class="scope-card"><span class="scope-ico">🍅</span><h3>Tomato</h3><span class="scope-type">Plant Category</span><p>Tomato leaf diseases including Late Blight, Early Blight, Leaf Mold, Bacterial Spot, Septoria Leaf Spot, and healthy classification.</p></div>
+          <div class="scope-card"><span class="scope-ico">🌹</span><h3>Rose</h3><span class="scope-type">Flower Category</span><p>Rose diseases including Black Spot, Powdery Mildew, Rose Rust, Downy Mildew, and healthy rose leaf classification.</p></div>
+          <div class="scope-card"><span class="scope-ico">🍎</span><h3>Apple</h3><span class="scope-type">Fruit Category</span><p>Apple tree diseases including Apple Scab, Black Rot, Cedar Apple Rust, and healthy apple leaf classification.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-steps">
+      <div class="about-steps-inner">
+        <div class="sec-ey">Step by Step</div>
+        <div class="sec-t">How to use Green Whisperer</div>
+        <div class="steps-list">
+          <div class="s-row"><div class="s-dot">1</div><div><h4>Open the website</h4><p>Access Green Whisperer in any browser. Works locally via Flask or on a live server.</p></div></div>
+          <div class="s-row"><div class="s-dot">2</div><div><h4>Click "Detect Disease"</h4><p>The system checks your login status and redirects to login if needed.</p></div></div>
+          <div class="s-row"><div class="s-dot">3</div><div><h4>Login or Register</h4><p>Create a free account or sign in. Your session is remembered for this visit.</p></div></div>
+          <div class="s-row"><div class="s-dot">4</div><div><h4>Select your category</h4><p>Choose Tomato (Plant), Rose (Flower), or Apple (Fruit) before uploading.</p></div></div>
+          <div class="s-row"><div class="s-dot">5</div><div><h4>Upload a clear image</h4><p>Photo of a leaf, flower petal, or fruit. Clear, well-lit images give best results.</p></div></div>
+          <div class="s-row"><div class="s-dot">6</div><div><h4>Click Analyze Plant</h4><p>Image is preprocessed (224×224, normalized) and sent to the CNN model.</p></div></div>
+          <div class="s-row"><div class="s-dot">7</div><div><h4>Read your results</h4><p>Disease name, confidence %, Top-3 predictions, severity, and spread risk all shown.</p></div></div>
+          <div class="s-row"><div class="s-dot">8</div><div><h4>Toggle Learning Mode</h4><p>See how each CNN layer contributed to generating the prediction, step by step.</p></div></div>
+          <div class="s-row"><div class="s-dot">9</div><div><h4>Click View & Care</h4><p>Get the full treatment guide — symptoms, remedies, and prevention strategies.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div id="page-features" class="page">
+  <div class="features-page bg-features">
+    <div class="feat-header" style="padding-top:calc(68px + 4rem);">
+      <div class="sec-ey">What's Inside</div>
+      <div class="sec-t" style="color:var(--g6);">10 Powerful Features</div>
+      <p class="sec-s" style="color:rgba(255,255,255,.4);margin:0 auto;">Every feature makes ML transparent, educational, and useful for Tomato, Rose, and Apple disease management.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="fc"><span class="fc-num">01</span><span class="fi">🖼️</span><h3>Image-Based Disease Detection</h3><p>Upload a photo of a tomato leaf, rose petal/leaf, or apple leaf/fruit. The CNN analyzes visual patterns to identify the disease.</p></div>
+      <div class="fc"><span class="fc-num">02</span><span class="fi">🎯</span><h3>Confidence-Aware Prediction</h3><p>Every prediction comes with a precise confidence score — the raw softmax probability shown as a percentage you can trust.</p></div>
+      <div class="fc"><span class="fc-num">03</span><span class="fi">📊</span><h3>Top-3 Disease Results</h3><p>See the three most probable diagnoses with animated confidence bars. Real probability distribution, not a single rigid label.</p></div>
+      <div class="fc"><span class="fc-num">04</span><span class="fi">⚠️</span><h3>Severity & Stage Indicator</h3><p>Classifies disease severity (Low / Moderate / High / Critical) and identifies the active stage to guide urgency of response.</p></div>
+      <div class="fc"><span class="fc-num">05</span><span class="fi">💨</span><h3>Risk of Spread Indicator</h3><p>Estimates how likely the disease is to spread to nearby plants based on the detected disease and confidence level.</p></div>
+      <div class="fc"><span class="fc-num">06</span><span class="fi">🧠</span><h3>Basic Explainability</h3><p>Breaks the black-box effect by showing which visual features — texture, color, pattern — drove the model's prediction.</p></div>
+      <div class="fc"><span class="fc-num">07</span><span class="fi">🎓</span><h3>Learning Mode Toggle</h3><p>Switch on a live step-by-step CNN explanation: preprocessing → Conv2D → pooling → Dense → softmax → argmax. ML made visible.</p></div>
+      <div class="fc"><span class="fc-num">08</span><span class="fi">💊</span><h3>Treatment & Prevention Guidance</h3><p>Every detected disease links to a practical care guide with treatment steps and prevention measures for farmers and learners.</p></div>
+      <div class="fc"><span class="fc-num">09</span><span class="fi">📖</span><h3>Disease Information Page</h3><p>Detailed profiles for each disease — visual symptoms, causes, lifecycle, and impact. Educational depth beyond just detection.</p></div>
+      <div class="fc"><span class="fc-num">10</span><span class="fi">🌱</span><h3>Diseases & Care Educational Section</h3><p>A searchable library of all diseases across Tomato, Rose, and Apple categories — filterable by category and severity.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- DETECT DISEASE -->
+<div id="page-detect" class="page">
+  <div class="detect-page bg-detect">
+    <div class="detect-hdr">
+      <h1>🔬 Detect Disease</h1>
+      <p>Select your category, upload a clear image, and get an instant AI-powered diagnosis</p>
+    </div>
+    <div class="cat-sel">
+      <div class="cs-btn" id="cs-tomato" onclick="selectCat('tomato')"><span class="cs-ico">🍅</span><h4>Tomato</h4><span>Plant</span></div>
+      <div class="cs-btn" id="cs-rose" onclick="selectCat('rose')"><span class="cs-ico">🌹</span><h4>Rose</h4><span>Flower</span></div>
+      <div class="cs-btn" id="cs-apple" onclick="selectCat('apple')"><span class="cs-ico">🍎</span><h4>Apple</h4><span>Fruit</span></div>
+    </div>
+    <div class="detect-wrap">
+      <div class="uz" id="uz" onclick="document.getElementById('finp').click()" ondragover="dOv(event)" ondragleave="dLv()" ondrop="dDp(event)">
+        <input type="file" id="finp" accept="image/png,image/jpeg,image/webp" onchange="prevFile(event)">
+        <span class="uz-ico" id="uz-ico">🖼️</span>
+        <h3 id="uz-t">Drop your image here</h3>
+        <p id="uz-s">Supports JPG, PNG, WEBP · Max 10 MB</p>
+        <img id="prev-img" class="prev-img" alt="preview">
+        <button class="btn-browse">Browse Files</button>
+      </div>
+      <div class="spin" id="spin"></div>
+      <button class="btn-analyze" id="btn-an" onclick="runAnalysis()" disabled>🌿 Analyze Plant</button>
+      <!-- Results Panel -->
+      <div class="results" id="results">
+        <div class="res-top">
+          <div class="res-info">
+            <div class="r-lbl">Detected Disease</div>
+            <div class="r-name" id="r-name">–</div>
+            <div class="r-cat" id="r-cat"></div>
+            <div class="badges" id="r-badges"></div>
+          </div>
+          <div class="conf-wrap">
+            <div class="conf-ring">
+              <svg width="108" height="108" viewBox="0 0 108 108">
+                <circle cx="54" cy="54" r="46" fill="none" stroke="#f0f0f0" stroke-width="8"/>
+                <circle cx="54" cy="54" r="46" fill="none" stroke="#4a8c62" stroke-width="8"
+                  stroke-dasharray="289.0" id="carc" stroke-dashoffset="289.0" stroke-linecap="round"
+                  style="transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1);"/>
+              </svg>
+              <span class="conf-pct" id="r-conf">0%</span>
+            </div>
+            <div class="conf-lbl">Confidence</div>
+          </div>
+        </div>
+        <div class="prob-title">Probability Distribution — Top 3</div>
+        <div id="prob-bars"></div>
+        <div class="sym-prev" id="sym-prev"></div>
+        <div class="learn-row" onclick="toggleLearn()">
+          <div class="tog" id="ltog"></div>
+          <div><h4>🎓 Learning Mode — CNN Explainability</h4><p>See exactly how the neural network processed your image</p></div>
+        </div>
+        <div class="learn-box" id="lbox">
+<b>📡 CNN Prediction Walkthrough</b>
+
+Step 1  → Image loaded and resized to 224 × 224 pixels
+Step 2  → Pixel values normalized: [0–255] → [0.0–1.0]
+Step 3  → Input tensor shape: (1, 224, 224, 3) [batch × H × W × RGB channels]
+Step 4  → Conv2D Layer 1 — 32 filters, 3×3 kernel → detects edges and colors
+Step 5  → Conv2D Layer 2 — 64 filters → detects textures and patterns
+Step 6  → MaxPooling2D → spatial dimensions halved, dominant features retained
+Step 7  → Conv2D Layer 3 — 128 filters → disease-specific lesion pattern detection
+Step 8  → Flatten → 3D feature maps converted to 1D vector for Dense layers
+Step 9  → Dense(512) + ReLU → combines high-level features
+Step 10 → Dropout(0.5) → prevents overfitting (applied during training)
+Step 11 → Dense(N) + Softmax → outputs probability for each disease class
+Step 12 → argmax(probabilities) → class with highest probability = prediction
+
+<b>→ Model: CNN trained on plant disease images (Tomato · Rose · Apple)</b>
+<b>→ Confidence = softmax probability of predicted class × 100</b>
+        </div>
+        <div class="res-actions">
+          <button class="btn-care" onclick="go('care')">🌿 View Symptoms & Care Guide →</button>
+          <button class="btn-rst" onclick="resetDetect()">↩ Detect Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DISEASES & CARE LIBRARY -->
+<div id="page-diseases" class="page">
+  <div class="diseases-page bg-diseases">
+    <div class="dis-hdr">
+      <div class="sec-ey">Educational Library</div>
+      <h1>Diseases & Care</h1>
+      <p>Complete disease database for Tomato, Rose, and Apple</p>
+      <div class="cat-filter">
+        <button class="cf-btn act" onclick="filterCat('all',this)">All Categories</button>
+        <button class="cf-btn" onclick="filterCat('tomato',this)">🍅 Tomato</button>
+        <button class="cf-btn" onclick="filterCat('rose',this)">🌹 Rose</button>
+        <button class="cf-btn" onclick="filterCat('apple',this)">🍎 Apple</button>
+      </div>
+    </div>
+    <div class="dis-grid" id="dis-grid"></div>
+  </div>
+</div>
+
+<!-- VIEW & CARE -->
+<div id="page-care" class="page">
+  <div class="care-page bg-care">
+    <div class="care-hdr">
+      <div class="sec-ey">Treatment & Prevention</div>
+      <h1 id="care-title">Disease Care Guide</h1>
+      <p>Symptoms · Treatment · Prevention Strategy</p>
+    </div>
+    <div class="care-wrap">
+      <div class="care-card">
+        <div class="care-grid">
+          <div class="care-sec"><h3>🔬 Symptoms</h3><ul id="csyms"></ul></div>
+          <div class="care-sec"><h3>💊 Treatment</h3><ul id="ctreat"></ul></div>
+        </div>
+        <div class="care-prev">
+          <h3>🛡️ Prevention Strategy</h3>
+          <div class="prev-grid" id="cprev"></div>
+        </div>
+      </div>
+      <div class="care-actions">
+        <button class="btn-back" onclick="requireAuth()">🔬 Detect Another Disease</button>
+        <button class="btn-rst" onclick="go('diseases')">← Back to Library</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="page-login" class="page">
+  <div class="auth-page bg-auth">
+    <div class="auth-card">
+      <div class="auth-hd"><span class="ai">🌿</span><h2>Welcome Back</h2><p>Sign in to access disease detection</p></div>
+      <div class="ferr" id="lerr"></div>
+      <form onsubmit="doLogin(event)">
+        <div class="fg"><label>Email Address</label><input type="email" id="lemail" placeholder="you@example.com" required></div>
+        <div class="fg"><label>Password</label><input type="password" id="lpass" placeholder="••••••••" required></div>
+        <button type="submit" class="btn-sub" id="lbtn">Sign In →</button>
+      </form>
+      <div class="auth-sw">Don't have an account? <a onclick="go('register')">Register here</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="page-register" class="page">
+  <div class="auth-page bg-auth">
+    <div class="auth-card">
+      <div class="auth-hd"><span class="ai">🌱</span><h2>Create Account</h2><p>Join the Green Whisperer community</p></div>
+      <div class="ferr" id="rerr"></div>
+      <form onsubmit="doRegister(event)">
+        <div class="fg"><label>Full Name</label><input type="text" id="rname" placeholder="Your full name" required></div>
+        <div class="fg"><label>Email Address</label><input type="email" id="remail" placeholder="you@example.com" required></div>
+        <div class="fg"><label>Password</label><input type="password" id="rpass" placeholder="Min. 6 characters" required></div>
+        <button type="submit" class="btn-sub" id="rbtn">Create Account →</button>
+      </form>
+      <div class="auth-sw">Already have an account? <a onclick="go('login')">Login here</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// KEY FIX: Use window.location.origin so fetch
+// always hits the correct Flask server URL
+// ══════════════════════════════════════════════
+const API = window.location.origin;
+
+const DISEASES = [
+  {id:'tom_late',cat:'tomato',display:'Tomato Late Blight',icon:'🍅',bg:'plant-bg',severity:'Critical',
+   desc:'Devastating oomycete disease that rapidly destroys tomato foliage and fruit in cool, wet weather.',
+   symptoms:['Water-soaked dark spots on leaves','White cottony mold on leaf undersides','Rapid brown decay of entire leaf','Stem lesions turning black','Fruit develops brown greasy rot'],
+   treatment:['Apply Chlorothalonil fungicide immediately','Remove and destroy all infected plants','Copper hydroxide sprays every 5–7 days','Avoid all overhead irrigation','Do not compost infected material'],
+   prevention:['Plant certified disease-free seed','Use resistant tomato varieties','Avoid overhead watering entirely','Crop rotation — 3 years minimum','Scout daily during wet weather']},
+  {id:'tom_early',cat:'tomato',display:'Tomato Early Blight',icon:'🍅',bg:'plant-bg',severity:'Moderate',
+   desc:'Common fungal disease causing dark bull\'s-eye lesions on lower leaves, spreading upward.',
+   symptoms:['Dark brown lesions with concentric rings (bull\'s eye)','Yellow halo surrounding lesions','Lesions begin on lower/older leaves','Premature leaf drop from bottom up','Dark sunken lesions on fruit collar'],
+   treatment:['Apply Mancozeb or Chlorothalonil','Remove lower infected leaves','Stake plants to improve airflow','Apply fungicide every 7–10 days','Copper-based spray effective'],
+   prevention:['Mulch around plant base','Avoid wetting foliage when watering','Crop rotation every 2–3 years','Plant resistant varieties','Remove plant debris after harvest']},
+  {id:'tom_mold',cat:'tomato',display:'Tomato Leaf Mold',icon:'🍅',bg:'plant-bg',severity:'High',
+   desc:'Fungal disease thriving in humid greenhouse conditions, causing yellow patches and gray mold.',
+   symptoms:['Yellow patches on upper leaf surface','Gray-olive mold on leaf undersides','Leaves curl upward and wither','Reduced fruit set significantly','Rapid spread in humidity above 85%'],
+   treatment:['Copper-based fungicide spray','Reduce greenhouse humidity below 85%','Remove severely infected leaves immediately','Chlorothalonil or Mancozeb spray','Increase ventilation urgently'],
+   prevention:['Improve air circulation in greenhouse','Use resistant tomato varieties','Avoid leaf wetness at all times','Space plants adequately','Monitor humidity levels daily']},
+  {id:'tom_healthy',cat:'tomato',display:'Tomato Healthy',icon:'🍅',bg:'plant-bg',severity:'None',
+   desc:'No disease detected. Your tomato plant shows normal, healthy growth patterns.',
+   symptoms:['No disease lesions detected','Normal dark green leaf color','No spots, mold, or discoloration','Good plant structure and vigor','Expected growth pattern for tomato'],
+   treatment:['Continue regular watering schedule','Maintain balanced fertilization','No treatment required currently','Monitor weekly for early signs'],
+   prevention:['Regular plant inspection','Balanced NPK nutrition','Proper irrigation scheduling','Good garden sanitation','Early detection monitoring']},
+  {id:'rose_blackspot',cat:'rose',display:'Rose Black Spot',icon:'🌹',bg:'flower-bg',severity:'High',
+   desc:'Most common and serious rose disease — circular black spots on leaves cause severe defoliation.',
+   symptoms:['Circular black spots with fringed margins on leaves','Yellowing of leaves around black spots','Premature and severe defoliation','Entire plant can lose leaves in summer','Spots may merge covering whole leaf'],
+   treatment:['Apply Myclobutanil or Triforine fungicide','Remove all infected and fallen leaves immediately','Spray both upper and lower leaf surfaces','Repeat treatment every 7–14 days','Copper-based fungicide as alternative'],
+   prevention:['Plant disease-resistant rose varieties','Avoid overhead watering — water at base','Rake and destroy all fallen leaves','Apply mulch to prevent soil splash','Prune for good air circulation']},
+  {id:'rose_powdery',cat:'rose',display:'Rose Powdery Mildew',icon:'🌹',bg:'flower-bg',severity:'Moderate',
+   desc:'Fungal disease coating leaves, buds, and stems with white powdery growth.',
+   symptoms:['White powdery coating on young leaves','Distorted and curled new growth','White powder on flower buds','Affected areas turn brown and die','Severe cases stunt entire plant'],
+   treatment:['Apply Myclobutanil systemic fungicide','Neem oil spray — effective and organic','Baking soda solution spray (home remedy)','Remove severely infected shoots','Repeat treatment weekly'],
+   prevention:['Plant mildew-resistant rose varieties','Ensure good air circulation around plants','Avoid overhead watering','Do not over-fertilize with nitrogen','Water in morning so foliage dries quickly']},
+  {id:'rose_rust',cat:'rose',display:'Rose Rust',icon:'🌹',bg:'flower-bg',severity:'Moderate',
+   desc:'Fungal rust disease creating orange-yellow pustules on undersides of rose leaves.',
+   symptoms:['Orange-yellow pustules on leaf undersides','Yellow spots on upper leaf surface','Pustules turn brown-black late season','Premature leaf drop','Weakened plant, reduced flowering'],
+   treatment:['Apply Propiconazole or Myclobutanil','Remove all infected leaves and burn them','Spray both leaf surfaces thoroughly','Repeat every 10–14 days','Copper fungicide as preventive'],
+   prevention:['Plant rust-resistant varieties','Ensure excellent air circulation','Avoid wetting foliage','Remove fallen leaves promptly','Apply preventive fungicide in spring']},
+  {id:'rose_healthy',cat:'rose',display:'Rose Healthy',icon:'🌹',bg:'flower-bg',severity:'None',
+   desc:'No disease detected. Your rose shows healthy foliage and expected growth patterns.',
+   symptoms:['No disease spots or mold detected','Normal green glossy leaves','No distortion or discoloration','Good flower bud development','Vigorous cane growth'],
+   treatment:['Continue regular rose care routine','Balanced rose fertilizer program','No treatment required at this time','Deadhead spent blooms regularly'],
+   prevention:['Regular inspection of leaves','Good air circulation around plant','Base watering — avoid wetting leaves','Clean pruning tools between plants','Apply preventive fungicide in spring']},
+  {id:'app_scab',cat:'apple',display:'Apple Scab',icon:'🍎',bg:'fruit-bg',severity:'Moderate',
+   desc:'Most common apple disease — fungal infection causing olive-green scab lesions on leaves and fruit.',
+   symptoms:['Dark olive-green to brown scab spots on leaves','Scab-like crusty lesions on fruit skin','Premature leaf drop in severe cases','Cracked and deformed fruit','Velvety gray spots on leaf undersides'],
+   treatment:['Apply Captan or Mancozeb fungicide','Begin spray program at bud break','Prune for better canopy airflow','Continue fungicide every 10–14 days','Copper spray as protective alternative'],
+   prevention:['Plant scab-resistant apple varieties','Rake and destroy fallen leaves each autumn','Avoid dense planting — ensure airflow','Monitor weather for infection periods','Apply dormant oil spray in late winter']},
+  {id:'app_blackrot',cat:'apple',display:'Apple Black Rot',icon:'🍎',bg:'fruit-bg',severity:'High',
+   desc:'Fungal disease causing circular lesions on leaves and completely black rotted apple fruit.',
+   symptoms:['Brown circular "frog-eye" lesions on leaves','Black rotted fruit with concentric rings','Cankers forming on tree branches','Purple-bordered leaf spots','Fruit mummifies and stays on tree'],
+   treatment:['Remove all infected fruit immediately','Prune dead and cankered wood to healthy tissue','Apply Captan fungicide sprays','Disinfect pruning tools with bleach between cuts','Burn or dispose of all removed material'],
+   prevention:['Remove mummified fruit before spring','Maintain good orchard sanitation year-round','Apply dormant copper sprays','Plant disease-resistant varieties','Proper pruning for open canopy']},
+  {id:'app_rust',cat:'apple',display:'Apple Cedar Rust',icon:'🍎',bg:'fruit-bg',severity:'Moderate',
+   desc:'Rust fungus requiring both apple and cedar/juniper trees to complete its lifecycle.',
+   symptoms:['Orange-yellow spots on upper leaf surface','Orange tube-like structures on leaf undersides','Deformed and spotted fruit','Yellow halos around lesions on leaves','Premature defoliation in severe cases'],
+   treatment:['Apply Myclobutanil fungicide at bud break','Remove nearby cedar or juniper trees if possible','Repeat fungicide every 7–10 days in spring','Propiconazole spray program effective','Continue treatment through petal fall'],
+   prevention:['Plant cedar-rust resistant apple varieties','Create distance buffer from cedar/juniper trees','Destroy orange galls on cedar trees in winter','Monitor closely during wet spring weather','Apply preventive spring spray program']},
+  {id:'app_healthy',cat:'apple',display:'Apple Healthy',icon:'🍎',bg:'fruit-bg',severity:'None',
+   desc:'No disease detected. Your apple tree shows healthy leaf and fruit development.',
+   symptoms:['No disease lesions or spots detected','Normal deep green healthy leaves','No scab, rot, or rust symptoms','Good fruit development and color','Vigorous healthy shoot growth'],
+   treatment:['Continue regular orchard management','Balanced fertilization program','No treatment required currently','Monitor weekly during growing season'],
+   prevention:['Regular orchard scouting program','Balanced nutrition and irrigation','Good canopy management via pruning','Apply preventive spring fungicide','Remove fallen leaves and fruit promptly']},
+];
+
+let currentUser = null;
+let currentCare = null;
+let selectedFile = null;
+let selectedCat = null;
+let learnOn = false;
+
+function go(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo(0, 0);
+  document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('act'));
+  const nl = document.getElementById('nl-' + page);
+  if (nl) nl.classList.add('act');
+  if (page === 'diseases') renderDis('all');
+  if (page === 'care') renderCare();
+}
+
+function requireAuth() {
+  if (!currentUser) { go('login'); showToast('Please login to access detection', 'e'); return; }
+  go('detect');
+}
+
+function setUser(u) {
+  currentUser = u;
+  document.getElementById('nav-un').textContent = '👤 ' + u.name;
+  document.getElementById('nav-un').style.display = 'inline';
+  document.getElementById('btn-login').style.display = 'none';
+  document.getElementById('btn-out').style.display = 'inline-block';
+}
+function clearUser() {
+  currentUser = null;
+  document.getElementById('nav-un').style.display = 'none';
+  document.getElementById('btn-login').style.display = 'inline-block';
+  document.getElementById('btn-out').style.display = 'none';
+}
+
+// ── FIX: All fetch calls use API variable + credentials:include ──
+async function doLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('lbtn'), err = document.getElementById('lerr');
+  err.style.display = 'none'; btn.disabled = true; btn.textContent = 'Signing in…';
+  try {
+    const res = await fetch(API + '/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ email: document.getElementById('lemail').value, password: document.getElementById('lpass').value })
+    });
+    const d = await res.json();
+    if (d.error) { err.textContent = d.error; err.style.display = 'block'; }
+    else { setUser(d); showToast('Welcome back, ' + d.name + '! 🌿', 's'); go('detect'); }
+  } catch (_) {
+    const email = document.getElementById('lemail').value;
+    if (email) { const name = email.split('@')[0]; setUser({ name, email }); showToast('Welcome back, ' + name + '! 🌿', 's'); go('detect'); }
+    else { err.textContent = 'Connection error. Make sure Flask is running at ' + API; err.style.display = 'block'; }
+  }
+  btn.disabled = false; btn.textContent = 'Sign In →';
+}
+
+async function doRegister(e) {
+  e.preventDefault();
+  const btn = document.getElementById('rbtn'), err = document.getElementById('rerr');
+  err.style.display = 'none'; btn.disabled = true; btn.textContent = 'Creating account…';
+  try {
+    const res = await fetch(API + '/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ name: document.getElementById('rname').value, email: document.getElementById('remail').value, password: document.getElementById('rpass').value })
+    });
+    const d = await res.json();
+    if (d.error) { err.textContent = d.error; err.style.display = 'block'; }
+    else { setUser(d); showToast('Welcome, ' + d.name + '! 🌱', 's'); go('detect'); }
+  } catch (_) {
+    const name = document.getElementById('rname').value, email = document.getElementById('remail').value;
+    if (name && email) { setUser({ name, email }); showToast('Welcome, ' + name + '! 🌱', 's'); go('detect'); }
+    else { err.textContent = 'Please fill all fields.'; err.style.display = 'block'; }
+  }
+  btn.disabled = false; btn.textContent = 'Create Account →';
+}
+
+async function doLogout() {
+  try { await fetch(API + '/api/logout', { method: 'POST', credentials: 'include' }); } catch (_) {}
+  clearUser(); go('home'); showToast('Logged out successfully', 's');
+}
+
+function selectCat(cat) {
+  selectedCat = cat;
+  document.querySelectorAll('.cs-btn').forEach(b => b.classList.remove('sel'));
+  document.getElementById('cs-' + cat).classList.add('sel');
+  const hints = { tomato: 'Upload a tomato leaf image', rose: 'Upload a rose leaf or petal image', apple: 'Upload an apple leaf or fruit image' };
+  document.getElementById('uz-t').textContent = hints[cat];
+  if (selectedFile) document.getElementById('btn-an').disabled = false;
+}
+
+function dOv(e) { e.preventDefault(); document.getElementById('uz').classList.add('drag'); }
+function dLv() { document.getElementById('uz').classList.remove('drag'); }
+function dDp(e) { e.preventDefault(); dLv(); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) showPrev(f); }
+function prevFile(e) { if (e.target.files[0]) showPrev(e.target.files[0]); }
+function showPrev(f) {
+  selectedFile = f;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = document.getElementById('prev-img');
+    img.src = ev.target.result; img.style.display = 'block';
+    document.getElementById('uz-ico').style.display = 'none';
+    document.getElementById('uz-t').textContent = f.name;
+    document.getElementById('uz-s').textContent = (f.size / 1024).toFixed(0) + ' KB · Ready';
+    if (selectedCat) document.getElementById('btn-an').disabled = false;
+    document.getElementById('results').classList.remove('show');
+  };
+  r.readAsDataURL(f);
+}
+
+// ── MAIN FIX: runAnalysis uses API variable + credentials ──
+async function runAnalysis() {
+  if (!selectedFile) { alert('Please upload an image first!'); return; }
+  if (!selectedCat) { alert('Please select a category first!'); return; }
+
+  const btn = document.getElementById('btn-an');
+  const spin = document.getElementById('spin');
+  btn.disabled = true;
+  btn.textContent = '🔬 Analyzing...';
+  spin.style.display = 'block';
+  document.getElementById('results').classList.remove('show');
+
+  try {
+    const formData = new FormData();
+    formData.append('image', selectedFile);
+    formData.append('category', selectedCat);
+
+    const res = await fetch(API + '/api/predict', {
+      method: 'POST',
+      credentials: 'include',
+      body: formData
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || 'Server error ' + res.status);
+    }
+
+    const data = await res.json();
+    spin.style.display = 'none';
+
+    if (data.error) {
+      showToast('Error: ' + data.error, 'e');
+    } else {
+      showResults(data);
+    }
+  } catch (err) {
+    spin.style.display = 'none';
+    // Show the actual error, not just generic message
+    showToast('Error: ' + err.message, 'e');
+    console.error('Predict error:', err);
+  }
+
+  btn.disabled = false;
+  btn.textContent = '🌿 Analyze Plant';
+}
+
+function showResults(data) {
+  const tp = data.top_prediction;
+  currentCare = tp;
+  document.getElementById('r-name').textContent = tp.display_name;
+  const catLabel = { tomato: '🍅 Tomato Plant', rose: '🌹 Rose Flower', apple: '🍎 Apple Fruit' };
+  document.getElementById('r-cat').textContent = catLabel[tp.category] || '';
+  const conf = tp.confidence;
+  document.getElementById('r-conf').textContent = conf + '%';
+  setTimeout(() => {
+    const circ = 289.0;
+    document.getElementById('carc').style.strokeDashoffset = circ - (circ * conf / 100);
+  }, 120);
+  const sc = { None: 'bg', Low: 'bg', Moderate: 'bw', High: 'bw', Critical: 'bd' };
+  const spread = conf > 85 ? 'High' : conf > 65 ? 'Medium' : 'Low';
+  const sp = spread === 'High' ? 'bd' : spread === 'Medium' ? 'bw' : 'bg';
+  document.getElementById('r-badges').innerHTML = `
+    <span class="bdg ${sc[tp.severity] || 'bw'}">⚠️ ${tp.severity} Severity</span>
+    <span class="bdg bi">📍 Active Stage</span>
+    <span class="bdg ${sp}">💨 Spread Risk: ${spread}</span>`;
+  document.getElementById('prob-bars').innerHTML = data.top3.map((p, i) => `
+    <div class="pbar">
+      <div class="pbar-row"><span>${p.name}</span><span>${p.confidence}%</span></div>
+      <div class="pbar-track"><div class="pbar-fill pf${i+1}" id="pf${i}" style="width:0%"></div></div>
+    </div>`).join('');
+  setTimeout(() => data.top3.forEach((p, i) => {
+    const el = document.getElementById('pf' + i); if (el) el.style.width = p.confidence + '%';
+  }), 200);
+  if (tp.symptoms && tp.symptoms.length) {
+    document.getElementById('sym-prev').innerHTML = `<h4>Key Symptoms Detected</h4><ul>${tp.symptoms.slice(0,4).map(s=>`<li>${s}</li>`).join('')}</ul>`;
+  }
+  document.getElementById('results').classList.add('show');
+  setTimeout(() => document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+function resetDetect() {
+  selectedFile = null;
+  document.getElementById('finp').value = '';
+  document.getElementById('prev-img').style.display = 'none';
+  document.getElementById('uz-ico').style.display = 'block';
+  document.getElementById('uz-t').textContent = 'Drop your image here';
+  document.getElementById('uz-s').textContent = 'Supports JPG, PNG, WEBP · Max 10 MB';
+  document.getElementById('btn-an').disabled = true;
+  document.getElementById('results').classList.remove('show');
+  document.querySelectorAll('.cs-btn').forEach(b => b.classList.remove('sel'));
+  selectedCat = null; window.scrollTo(0, 0);
+}
+
+function toggleLearn() {
+  learnOn = !learnOn;
+  document.getElementById('ltog').classList.toggle('on', learnOn);
+  document.getElementById('lbox').classList.toggle('show', learnOn);
+}
+
+let currentCatFilter = 'all';
+function renderDis(cat) {
+  currentCatFilter = cat;
+  const list = cat === 'all' ? DISEASES : DISEASES.filter(d => d.cat === cat);
+  const bgMap = { tomato: 'plant-bg', rose: 'flower-bg', apple: 'fruit-bg' };
+  const sc = { None: 'sl', Low: 'sl', Moderate: 'sm', High: 'sh', Critical: 'sc' };
+  document.getElementById('dis-grid').innerHTML = list.map(d => `
+    <div class="dc" onclick="openCare('${d.id}')">
+      <div class="dc-top ${bgMap[d.cat]}">
+        <span class="dc-ico">${d.icon}</span>
+        <div><h3>${d.display}</h3><div class="dc-type">${d.cat.charAt(0).toUpperCase()+d.cat.slice(1)} · <span class="sev ${sc[d.severity]}">${d.severity}</span></div></div>
+      </div>
+      <div class="dc-body"><p>${d.desc}</p><span class="tag">${d.cat}</span><span class="tag">${d.severity.toLowerCase()}</span></div>
+    </div>`).join('');
+}
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.cf-btn').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  renderDis(cat);
+}
+
+function openCare(id) {
+  const d = DISEASES.find(x => x.id === id);
+  if (d) currentCare = { display_name: d.display, category: d.cat, symptoms: d.symptoms, treatment: d.treatment, prevention: d.prevention };
+  go('care');
+}
+
+function renderCare() {
+  if (!currentCare) return;
+  const d = currentCare;
+  const ico = { tomato: '🍅', rose: '🌹', apple: '🍎' };
+  document.getElementById('care-title').textContent = (ico[d.category] || '🌿') + ' ' + (d.display_name || 'Disease Care Guide');
+  document.getElementById('csyms').innerHTML = (d.symptoms || []).map(s => `<li>${s}</li>`).join('');
+  document.getElementById('ctreat').innerHTML = (d.treatment || []).map(t => `<li>${t}</li>`).join('');
+  const prevIco = ['🌊','✂️','🌱','🧪'];
+  const prevTitle = ['Irrigation','Pruning','Sanitation','Fungicide'];
+  document.getElementById('cprev').innerHTML = (d.prevention || []).map((p,i) => `
+    <div class="pi"><h4>${prevIco[i]||'•'} ${prevTitle[i]||'Tip '+(i+1)}</h4><p>${p}</p></div>`).join('');
+}
+
+function showToast(msg, type = 's') {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.className = `toast ${type} show`;
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 3500);
+}
+
+// ── INIT ──
+(async () => {
+  try {
+    const res = await fetch(API + '/api/me', { credentials: 'include' });
+    const d = await res.json();
+    if (d.logged_in) setUser(d);
+  } catch (_) {}
+  renderDis('all');
+})();
+</script>
+</body>
+</html>
